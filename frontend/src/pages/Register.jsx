@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import AahaarVidhiLogo from "../components/AahaarVidhiLogo";
 
 export default function Register() {
   const navigate = useNavigate();
+  const pageTopRef = useRef(null);
   const [form, setForm] = useState({
     full_name: "",
     email: "",
@@ -13,6 +14,11 @@ export default function Register() {
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    pageTopRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, []);
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -50,7 +56,10 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-[#EFE8DC] flex items-center justify-center p-4">
+    <div
+      ref={pageTopRef}
+      className="min-h-screen bg-[#EFE8DC] flex items-center justify-center p-4"
+    >
       <div className="max-w-md w-full bg-[#FAF6EE] border border-[#DFD3C1] rounded-2xl shadow-lg p-6 sm:p-8">
         <div className="flex flex-col items-center text-center mb-6">
           <AahaarVidhiLogo className="h-9 w-auto mb-2" />

@@ -1,4 +1,5 @@
-﻿import AahaarVidhiLogo from "./AahaarVidhiLogo";
+﻿import { useEffect, useRef } from "react";
+import AahaarVidhiLogo from "./AahaarVidhiLogo";
 
 export default function CoverModal({
   isOpen,
@@ -7,6 +8,14 @@ export default function CoverModal({
   userName,
   targetRoute = "",
 }) {
+  const modalTopRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    modalTopRef.current?.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const handleBegin = () => {
@@ -22,13 +31,19 @@ export default function CoverModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div
+      ref={modalTopRef}
+      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
+    >
       <div className="relative max-w-4xl w-full bg-[#F5F0E6] rounded-xl shadow-2xl border border-[#D8CEBE] overflow-hidden my-auto flex">
         <img
           src="/images/cover-bg-clean.png"
           alt=""
           aria-hidden="true"
           style={{ opacity: 1 }}
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover z-0"
         />
 

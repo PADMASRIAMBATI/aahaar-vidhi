@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import AahaarVidhiLogo from "../components/AahaarVidhiLogo";
@@ -58,6 +58,7 @@ const SEC4_MINDSET_ITEMS = [
 export default function DayFiveSpread() {
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState(1);
+  const spreadTopRef = useRef(null);
 
   const [answers, setAnswers] = useState({
     q1MeaningfulLearnings: "",
@@ -146,6 +147,11 @@ export default function DayFiveSpread() {
     }, 4000);
     return () => clearTimeout(timer);
   }, [savedNotice]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    spreadTopRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, [activeSection]);
 
   const handleDownloadDay5 = () => {
     setDownloading(true);
@@ -1131,6 +1137,7 @@ export default function DayFiveSpread() {
 
   return (
     <section
+      ref={spreadTopRef}
       style={SANS_FONT}
       className="min-h-screen w-full bg-[#161810] flex items-center justify-center p-2 sm:p-5"
     >

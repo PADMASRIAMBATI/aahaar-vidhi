@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import CoverModal from "../components/CoverModal";
 import AahaarVidhiLogo from "../components/AahaarVidhiLogo";
@@ -6,7 +6,13 @@ import AahaarVidhiLogo from "../components/AahaarVidhiLogo";
 export default function HowToUse({ onBackToCover, onContinue, onNext }) {
   const [showCover, setShowCover] = useState(false);
   const navigate = useNavigate();
+  const pageTopRef = useRef(null);
   const user = JSON.parse(localStorage.getItem("av_user") || "{}");
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    pageTopRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, []);
 
   useEffect(() => {
     if (localStorage.getItem("av_show_cover") === "true") {
@@ -116,7 +122,10 @@ export default function HowToUse({ onBackToCover, onContinue, onNext }) {
   };
 
   return (
-    <section className="min-h-screen w-full bg-[#1F2117] flex items-center justify-center p-2 sm:p-6">
+    <section
+      ref={pageTopRef}
+      className="min-h-screen w-full bg-[#1F2117] flex items-center justify-center p-2 sm:p-6"
+    >
       <CoverModal
         isOpen={showCover}
         onClose={() => setShowCover(false)}

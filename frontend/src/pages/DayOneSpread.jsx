@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import AahaarVidhiLogo from "../components/AahaarVidhiLogo";
@@ -105,6 +105,7 @@ const SECTIONS_META = [
 export default function DayOneSpread() {
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState(1);
+  const spreadTopRef = useRef(null);
 
   const [answers, setAnswers] = useState({
     q1: "",
@@ -172,6 +173,11 @@ export default function DayOneSpread() {
     }, 4000);
     return () => clearTimeout(timer);
   }, [savedNotice]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    spreadTopRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, [activeSection]);
 
   const handleDownloadDay1 = () => {
     setDownloading(true);
@@ -1040,6 +1046,7 @@ export default function DayOneSpread() {
 
   return (
     <section
+      ref={spreadTopRef}
       style={SANS_FONT}
       className="min-h-screen w-full bg-[#161810] flex items-center justify-center p-2 sm:p-5"
     >
@@ -1187,7 +1194,7 @@ export default function DayOneSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    1. What does Aahaar mean to you after today&apos;s session?
+1. What does Aahaar mean to you after today&apos;s session?
                   </label>
                   <textarea
                     id="q1-input"
@@ -1205,7 +1212,7 @@ export default function DayOneSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    2. Beyond the food we eat, what are some other things that nourish or influence your body, mind and overall well-being?
+2. Beyond the food we eat, what are some other things that nourish or influence your body, mind and overall well-being?
                   </label>
                   <textarea
                     id="q2-input"
@@ -1228,7 +1235,7 @@ export default function DayOneSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    3. Reflect on your usual relationship with food. How do you generally feel before, during and after eating?
+3. Reflect on your usual relationship with food. How do you generally feel before, during and after eating?
                   </label>
                   <textarea
                     id="q3-input"
@@ -1242,7 +1249,7 @@ export default function DayOneSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    4. What factors most often influence your eating habits or food choices?
+4. What factors most often influence your eating habits or food choices?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1261,7 +1268,7 @@ export default function DayOneSpread() {
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    5. Think about your usual mealtime experience. Which of the following best describes your state while eating?
+5. Think about your usual mealtime experience. Which of the following best describes your state while eating?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1279,7 +1286,7 @@ export default function DayOneSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    6. What is one thing you noticed about your eating habits today that you had not paid much attention to earlier?
+6. What is one thing you noticed about your eating habits today that you had not paid much attention to earlier?
                   </label>
                   <textarea
                     id="q6-input"
@@ -1298,7 +1305,7 @@ export default function DayOneSpread() {
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    7. Reflect on your usual digestive experience (Agni). Which of the following patterns do you observe?
+7. Reflect on your usual digestive experience (Agni). Which of the following patterns do you observe?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(Q7_OPTIONS, answers.q7Digestive, "q7Digestive")}
@@ -1306,7 +1313,7 @@ export default function DayOneSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    8. What key factors do you feel play the biggest role in shaping your digestive state?
+8. What key factors do you feel play the biggest role in shaping your digestive state?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1338,7 +1345,7 @@ export default function DayOneSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    9. Did you try the mindful or silent meal practice today? If yes, what did you notice about your eating experience that you might usually miss?
+9. Did you try the mindful or silent meal practice today? If yes, what did you notice about your eating experience that you might usually miss?
                   </label>
                   <textarea
                     id="q9-input"
@@ -1361,7 +1368,7 @@ export default function DayOneSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    10. Before or during one of your meals today, did you take a moment to express gratitude for the food? What did you feel grateful for?
+10. Before or during one of your meals today, did you take a moment to express gratitude for the food? What did you feel grateful for?
                   </label>
                   <textarea
                     id="q10-input"
@@ -1379,7 +1386,7 @@ export default function DayOneSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    11. What is one small conscious change or intention you would like to carry into your meals tomorrow?
+11. What is one small conscious change or intention you would like to carry into your meals tomorrow?
                   </label>
                   <textarea
                     id="q11-input"

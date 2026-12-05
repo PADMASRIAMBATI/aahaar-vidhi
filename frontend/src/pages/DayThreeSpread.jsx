@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import AahaarVidhiLogo from "../components/AahaarVidhiLogo";
@@ -275,6 +275,7 @@ const SEC4_LEARNED_ITEMS = [
 export default function DayThreeSpread() {
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState(1);
+  const spreadTopRef = useRef(null);
 
   const [answers, setAnswers] = useState({
     q1SixRasas: [],
@@ -347,6 +348,11 @@ export default function DayThreeSpread() {
     }, 4000);
     return () => clearTimeout(timer);
   }, [savedNotice]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    spreadTopRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, [activeSection]);
 
   const handleDownloadDay3 = () => {
     setDownloading(true);
@@ -1318,6 +1324,7 @@ export default function DayThreeSpread() {
 
   return (
     <section
+      ref={spreadTopRef}
       style={SANS_FONT}
       className="min-h-screen w-full bg-[#161810] flex items-center justify-center p-2 sm:p-5"
     >
@@ -1453,7 +1460,7 @@ export default function DayThreeSpread() {
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    1. Can you identify the six Rasas discussed today?
+1. Can you identify the six Rasas discussed today?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(Q1_SIX_RASAS, answers.q1SixRasas, "q1SixRasas")}
@@ -1461,7 +1468,7 @@ export default function DayThreeSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    2. Which tastes do you naturally enjoy the most?
+2. Which tastes do you naturally enjoy the most?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(SIX_TASTES_OPTIONS, answers.q2EnjoyMost, "q2EnjoyMost")}
@@ -1469,7 +1476,7 @@ export default function DayThreeSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    3. Which tastes do you tend to avoid or consume less frequently?
+3. Which tastes do you tend to avoid or consume less frequently?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1490,7 +1497,7 @@ export default function DayThreeSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    4. Think of one meal you had today. What did you eat?
+4. Think of one meal you had today. What did you eat?
                   </label>
                   <textarea
                     id="q4-input"
@@ -1504,7 +1511,7 @@ export default function DayThreeSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    5. How did you feel after eating this meal?
+5. How did you feel after eating this meal?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1518,7 +1525,7 @@ export default function DayThreeSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    6. What factors might have influenced your food experience?
+6. What factors might have influenced your food experience?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1537,7 +1544,7 @@ export default function DayThreeSpread() {
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35 space-y-2.5">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    7. Did you participate in creating or tasting the Rasa-balancing spice blend (Masala activity)?
+7. Did you participate in creating or tasting the Rasa-balancing spice blend (Masala activity)?
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     {Q7_SPICE_ACTIVITY.map((opt) => {
@@ -1569,7 +1576,7 @@ export default function DayThreeSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    8. Which tastes or sensory experiences did you notice in your spice blend?
+8. Which tastes or sensory experiences did you notice in your spice blend?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1585,7 +1592,7 @@ export default function DayThreeSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    9. What did you notice when combining different spices?
+9. What did you notice when combining different spices?
                   </label>
                   <p className="text-[11px] text-[#333725] mb-2">
                     Mention any changes in aroma, taste, intensity or overall experience.
@@ -1613,7 +1620,7 @@ export default function DayThreeSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    10. What is one important insight you gained today about how the six Rasas influence your food choices and overall experience?
+10. What is one important insight you gained today about how the six Rasas influence your food choices and overall experience?
                   </label>
                   <textarea
                     id="q10-input"
@@ -1631,7 +1638,7 @@ export default function DayThreeSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    11. What is one small change you would like to make in your everyday eating habits after today&apos;s session?
+11. What is one small change you would like to make in your everyday eating habits after today&apos;s session?
                   </label>
                   <textarea
                     id="q11-input"
@@ -1645,7 +1652,7 @@ export default function DayThreeSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35 space-y-2">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    12. After today&apos;s session, how confident do you feel about identifying the six Rasas and applying the concept of taste balance in everyday cooking?
+12. After today&apos;s session, how confident do you feel about identifying the six Rasas and applying the concept of taste balance in everyday cooking?
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
                     {Q12_CONFIDENCE_SCALE.map((item) => {

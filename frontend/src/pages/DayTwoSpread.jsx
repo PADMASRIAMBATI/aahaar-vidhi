@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import AahaarVidhiLogo from "../components/AahaarVidhiLogo";
@@ -314,6 +314,7 @@ const SEC5_REMEMBER_ITEMS = [
 export default function DayTwoSpread() {
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState(1);
+  const spreadTopRef = useRef(null);
 
   const [answers, setAnswers] = useState({
     q1FoodResponse: "",
@@ -399,6 +400,11 @@ export default function DayTwoSpread() {
     }, 4000);
     return () => clearTimeout(timer);
   }, [savedNotice]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    spreadTopRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, [activeSection]);
 
   const handleDownloadDay2 = () => {
     setDownloading(true);
@@ -1552,6 +1558,7 @@ export default function DayTwoSpread() {
 
   return (
     <section
+      ref={spreadTopRef}
       style={SANS_FONT}
       className="min-h-screen w-full bg-[#161810] flex items-center justify-center p-2 sm:p-5"
     >

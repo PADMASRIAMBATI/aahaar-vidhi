@@ -1,5 +1,12 @@
 import { useEffect } from "react";
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
 import api from "./api/axios";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
@@ -11,6 +18,16 @@ import DayThreeSpread from "./pages/DayThreeSpread";
 import DayFourSpread from "./pages/DayFourSpread";
 import DayFiveSpread from "./pages/DayFiveSpread";
 import AdminDashboard from "./pages/AdminDashboard";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
+  return null;
+}
 
 function getStoredRole() {
   try {
@@ -77,6 +94,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route
           path="/"

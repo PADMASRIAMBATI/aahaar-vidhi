@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import AahaarVidhiLogo from "../components/AahaarVidhiLogo";
@@ -309,6 +309,7 @@ const SEC5_DISCOVERIES = [
 export default function DayFourSpread() {
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState(1);
+  const spreadTopRef = useRef(null);
 
   const [answers, setAnswers] = useState({
     q1BalancedMeal: [],
@@ -383,6 +384,11 @@ export default function DayFourSpread() {
     }, 4000);
     return () => clearTimeout(timer);
   }, [savedNotice]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    spreadTopRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, [activeSection]);
 
   const handleDownloadDay4 = () => {
     setDownloading(true);
@@ -1558,6 +1564,7 @@ export default function DayFourSpread() {
 
   return (
     <section
+      ref={spreadTopRef}
       style={SANS_FONT}
       className="min-h-screen w-full bg-[#161810] flex items-center justify-center p-2 sm:p-5"
     >
@@ -1691,7 +1698,7 @@ export default function DayFourSpread() {
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    1. What do you think makes a meal balanced and complete?
+1. What do you think makes a meal balanced and complete?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1703,7 +1710,7 @@ export default function DayFourSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    2. Which of the following elements do you usually include in your meals?
+2. Which of the following elements do you usually include in your meals?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1719,7 +1726,7 @@ export default function DayFourSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    3. What is one element you feel you could include more often in your meals?
+3. What is one element you feel you could include more often in your meals?
                   </label>
                   <input
                     id="q3-input"
@@ -1740,7 +1747,7 @@ export default function DayFourSpread() {
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35 space-y-2.5">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    4. How would you describe your usual eating pattern?
+4. How would you describe your usual eating pattern?
                   </p>
                   {renderRadioGroup(
                     "q4-eating-pattern",
@@ -1752,7 +1759,7 @@ export default function DayFourSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35 space-y-2.5">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    5. How do you generally feel after your main meals?
+5. How do you generally feel after your main meals?
                   </p>
                   {renderRadioGroup(
                     "q5-after-main-meals",
@@ -1764,7 +1771,7 @@ export default function DayFourSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    6. What influences your food choices and meal timings the most?
+6. What influences your food choices and meal timings the most?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1781,7 +1788,7 @@ export default function DayFourSpread() {
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35 space-y-2.5">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    7. Have you noticed certain food combinations that make you feel more comfortable or uncomfortable after eating?
+7. Have you noticed certain food combinations that make you feel more comfortable or uncomfortable after eating?
                   </p>
                   {renderRadioGroup(
                     "q7-food-combinations",
@@ -1797,7 +1804,7 @@ export default function DayFourSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    8. What is one way you could simplify or improve your everyday meals?
+8. What is one way you could simplify or improve your everyday meals?
                   </label>
                   <input
                     id="q8-input"
@@ -1818,7 +1825,7 @@ export default function DayFourSpread() {
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35 space-y-2.5">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    9. Choose one meal from your daily routine that you would like to improve.
+9. Choose one meal from your daily routine that you would like to improve.
                   </p>
                   {renderRadioGroup(
                     "q9-meal-to-improve",
@@ -1830,7 +1837,7 @@ export default function DayFourSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    10. What changes would make this meal more balanced and nourishing?
+10. What changes would make this meal more balanced and nourishing?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1846,7 +1853,7 @@ export default function DayFourSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    11. What is one specific change you would like to implement in this meal?
+11. What is one specific change you would like to implement in this meal?
                   </label>
                   <input
                     id="q11-input"
@@ -1871,7 +1878,7 @@ export default function DayFourSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    12. What does mindful and intelligent eating mean to you after today&apos;s session?
+12. What does mindful and intelligent eating mean to you after today&apos;s session?
                   </label>
                   <textarea
                     id="q12-input"
@@ -1887,7 +1894,7 @@ export default function DayFourSpread() {
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
                   <p style={SERIF_FONT} className="text-base sm:text-[17px] font-medium text-[#232618]">
-                    13. Which three food habits would you like to practise consistently?
+13. Which three food habits would you like to practise consistently?
                   </p>
                   <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
                   {renderCheckboxGroup(
@@ -1903,7 +1910,7 @@ export default function DayFourSpread() {
                     style={SERIF_FONT}
                     className="block text-base sm:text-[17px] font-medium text-[#232618] mb-2"
                   >
-                    14. What is one personal commitment you would like to make towards building a healthier relationship with food?
+14. What is one personal commitment you would like to make towards building a healthier relationship with food?
                   </label>
                   <textarea
                     id="q14-input"

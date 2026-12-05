@@ -1,13 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import AahaarVidhiLogo from "../components/AahaarVidhiLogo";
 
 export default function InnerCoverIndex() {
   const navigate = useNavigate();
+  const pageTopRef = useRef(null);
   const user = JSON.parse(localStorage.getItem("av_user") || "{}");
   const [notice, setNotice] = useState("");
   const [downloadingDay, setDownloadingDay] = useState(null);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    pageTopRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, []);
 
   const days = [
     {
@@ -82,7 +88,10 @@ export default function InnerCoverIndex() {
   };
 
   return (
-    <section className="min-h-screen w-full bg-[#191A12] flex items-center justify-center p-2 sm:p-5">
+    <section
+      ref={pageTopRef}
+      className="min-h-screen w-full bg-[#191A12] flex items-center justify-center p-2 sm:p-5"
+    >
       <div className="relative w-full max-w-6xl rounded-md shadow-2xl border border-[#4E4535]/70 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
         {/* LEFT PANEL: Dark Olive Botanical Canvas with 5-Day Journey Index */}
         <div className="relative flex flex-col justify-between px-6 py-9 sm:px-11 sm:py-11 bg-[radial-gradient(ellipse_at_60%_24%,#333725_0%,#232618_54%,#161810_100%)] text-[#E8DEC8] overflow-hidden">
