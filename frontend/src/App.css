@@ -1,0 +1,72 @@
+/* Aahaar Vidhi Workbook — Editorial & Botanical Styles */
+
+:root {
+  --av-bg-canvas: #191a12;
+  --av-bg-parchment: #f6efe2;
+  --av-bg-parchment-deep: #dfd1b7;
+  --av-bg-olive-dark: #232618;
+  --av-ink-primary: #2f482b;
+  --av-ink-secondary: #4a4133;
+  --av-accent-gold: #b87a4b;
+  --av-accent-sage: #3f5635;
+}
+
+.av-parchment-surface {
+  background: radial-gradient(
+    circle at top left,
+    #f6efe2 0%,
+    #ede3d0 58%,
+    #dfd1b7 100%
+  );
+  color: var(--av-ink-secondary);
+}
+
+.av-olive-surface {
+  background: radial-gradient(
+    ellipse at 60% 24%,
+    #333725 0%,
+    #232618 54%,
+    #161810 100%
+  );
+  color: #e8dec8;
+}
+
+.av-journal-input {
+  background-color: rgba(247, 243, 234, 0.95);
+  border: 1px solid rgba(47, 72, 43, 0.55);
+  color: #242e21;
+  box-shadow: inset 0 1px 3px rgba(47, 72, 43, 0.1);
+  transition: border-color 150ms ease, box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.av-journal-input::placeholder {
+  color: #7a7162;
+}
+
+.av-journal-input:focus {
+  outline: none;
+  border-color: var(--av-ink-primary);
+  box-shadow: 0 0 0 2px rgba(47, 72, 43, 0.25);
+  background-color: #faf7f0;
+}
+
+/* Subtle custom scrollbar for multi-section spreads */
+.av-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.av-scroll::-webkit-scrollbar-track {
+  background: rgba(167, 150, 122, 0.15);
+  border-radius: 9999px;
+}
+
+.av-scroll::-webkit-scrollbar-thumb {
+  background: rgba(47, 72, 43, 0.35);
+  border-radius: 9999px;
+}
+
+.av-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(47, 72, 43, 0.55);
+}

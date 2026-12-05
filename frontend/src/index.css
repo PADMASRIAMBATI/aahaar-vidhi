@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-devanagari: "Noto Serif Devanagari", serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #E7DFD2;
+  color: #2B3A26;
+  margin: 0;
+}
