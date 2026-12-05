@@ -1218,6 +1218,9 @@ export default function DayFiveSpread() {
             src="/images/day5-right-bg.png"
             alt=""
             aria-hidden="true"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
             className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-100 z-0"
           />
           <div className="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#232618]/20 to-transparent z-10" />
