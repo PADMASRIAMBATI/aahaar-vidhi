@@ -22,32 +22,52 @@ const Q1_OPTIONS = [
 const Q3_GRID_ROWS = [
   {
     key: "appetite",
-    label: "Appetite",
-    options: ["Consistent", "Varies throughout the day", "Often low", "Often high"],
+    label: "1. Appetite",
+    options: [
+      "Regular and consistent",
+      "Varies during the day",
+      "Usually low",
+      "Usually high",
+    ],
   },
   {
     key: "digestion",
-    label: "Digestion",
+    label: "2. Digestion",
     options: [
       "Generally comfortable",
       "Sometimes uncomfortable",
-      "Frequently uncomfortable",
+      "Often uncomfortable",
     ],
   },
   {
     key: "energy",
-    label: "Energy",
-    options: ["Consistent", "Fluctuates", "Often low"],
+    label: "3. Energy levels",
+    options: [
+      "Consistent energy",
+      "Energy fluctuates",
+      "Often feel low",
+      "Easily feel tired",
+    ],
   },
   {
     key: "sleep",
-    label: "Sleep",
-    options: ["Regular", "Irregular"],
+    label: "4. Sleep patterns",
+    options: [
+      "Regular and restful",
+      "Regular but disturbed",
+      "Irregular timings",
+      "Difficulty sleeping",
+    ],
   },
   {
     key: "temperature",
-    label: "Temperature preference",
-    options: ["Prefer warmth", "Prefer coolness", "No particular preference"],
+    label: "5. Temperature preference",
+    options: [
+      "Prefer warmth",
+      "Prefer coolness",
+      "Comfortable with both",
+      "Sensitive to temperature changes",
+    ],
   },
 ];
 
@@ -514,7 +534,7 @@ export default function DayTwoSpread() {
 
       lines.push("\n  -- Section 2 – Understanding my natural tendencies --");
       lines.push(
-        "\n  Q: 3. How would you describe your natural body patterns? (Appetite, Digestion, Energy, Sleep, Temperature preference)"
+        "\n  Q: 3. How would you describe your natural body patterns? (Appetite, Digestion, Energy levels, Sleep patterns, Temperature preference)"
       );
       const gridSummary = Q3_GRID_ROWS.map((row) =>
         answers.q3Patterns?.[row.key] ? `${row.label}: ${answers.q3Patterns[row.key]}` : ""

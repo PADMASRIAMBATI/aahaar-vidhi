@@ -67,7 +67,7 @@ DAY_QUESTIONS: Dict[int, List[Tuple[int, str, str]]] = {
     2: [
         (1, "q1FoodResponse", "1. Do you notice that the same food can make you feel differently at different times or compared to other people?"),
         (1, "q2EnjoyUncomfortable", "2. What kind of food experiences do you generally enjoy, and what foods tend to leave you feeling uncomfortable or heavy?"),
-        (2, "q3Patterns", "3. How would you describe your natural body patterns? (Appetite, Digestion, Energy, Sleep, Temperature preference)"),
+        (2, "q3Patterns", "3. How would you describe your natural body patterns? (Appetite, Digestion, Energy levels, Sleep patterns, Temperature preference)"),
         (2, "q4EmotionEffects", "4. How do your emotions or stress levels influence your appetite, food choices or digestion?"),
         (2, "q4Other", "4b. Other emotional or stress effects"),
         (3, "q5PostMealSignals", "5. After eating a meal, what changes or signals do you usually notice in your body?"),
@@ -135,6 +135,38 @@ SIX_TASTES_OPTIONS: List[str] = [
     "Bitter",
     "Astringent",
 ]
+
+Q3_BODY_PATTERNS_OPTIONS: Dict[str, List[str]] = {
+    "appetite": [
+        "Regular and consistent",
+        "Varies during the day",
+        "Usually low",
+        "Usually high",
+    ],
+    "digestion": [
+        "Generally comfortable",
+        "Sometimes uncomfortable",
+        "Often uncomfortable",
+    ],
+    "energy": [
+        "Consistent energy",
+        "Energy fluctuates",
+        "Often feel low",
+        "Easily feel tired",
+    ],
+    "sleep": [
+        "Regular and restful",
+        "Regular but disturbed",
+        "Irregular timings",
+        "Difficulty sleeping",
+    ],
+    "temperature": [
+        "Prefer warmth",
+        "Prefer coolness",
+        "Comfortable with both",
+        "Sensitive to temperature changes",
+    ],
+}
 
 Q7_FOOD_QUALITIES_CATEGORIES: List[Tuple[str, List[str]]] = [
     ("Temperature", ["Warm foods", "Cool foods"]),

@@ -102,7 +102,7 @@ DAY_QUESTIONS: Dict[int, List[Tuple[int, str, str]]] = {
     2: [
         (1, "q1FoodResponse", "1. Do you notice that the same food can make you feel differently at different times or compared to other people?"),
         (1, "q2EnjoyUncomfortable", "2. What kind of food experiences do you generally enjoy, and what foods tend to leave you feeling uncomfortable or heavy?"),
-        (2, "q3Patterns", "3. How would you describe your natural body patterns? (Appetite, Digestion, Energy, Sleep, Temperature preference)"),
+        (2, "q3Patterns", "3. How would you describe your natural body patterns? (Appetite, Digestion, Energy levels, Sleep patterns, Temperature preference)"),
         (2, "q4EmotionEffects", "4. How do your emotions or stress levels influence your appetite, food choices or digestion?"),
         (2, "q4Other", "4b. Other emotional or stress effects"),
         (3, "q5PostMealSignals", "5. After eating a meal, what changes or signals do you usually notice in your body?"),
@@ -169,6 +169,58 @@ SIX_TASTES_OPTIONS: List[str] = [
     "Pungent",
     "Bitter",
     "Astringent",
+]
+
+Q3_BODY_PATTERNS_ROWS: List[Tuple[str, str, List[str]]] = [
+    (
+        "appetite",
+        "1. Appetite",
+        [
+            "Regular and consistent",
+            "Varies during the day",
+            "Usually low",
+            "Usually high",
+        ],
+    ),
+    (
+        "digestion",
+        "2. Digestion",
+        [
+            "Generally comfortable",
+            "Sometimes uncomfortable",
+            "Often uncomfortable",
+        ],
+    ),
+    (
+        "energy",
+        "3. Energy levels",
+        [
+            "Consistent energy",
+            "Energy fluctuates",
+            "Often feel low",
+            "Easily feel tired",
+        ],
+    ),
+    (
+        "sleep",
+        "4. Sleep patterns",
+        [
+            "Regular and restful",
+            "Regular but disturbed",
+            "Irregular timings",
+            "Difficulty sleeping",
+        ],
+    ),
+    (
+        "temperature",
+        "5. Temperature preference",
+        [
+            "Prefer warmth",
+            "Prefer coolness",
+            "Comfortable with both",
+            "Sensitive to temperature changes",
+        ],
+    ),
 ]
 
 Q7_FOOD_QUALITIES_CATEGORIES: List[Tuple[str, List[str]]] = [
@@ -571,7 +623,20 @@ def _build_txt_export(header_title: str, user_records: List[Dict[str, Any]]) -> 
                 lines.append(f"\n  Q: {item['question']}")
 
                 selected_set = {opt.strip() for opt in ans_val.split(",") if opt.strip()}
-                if q_key == "q7FoodQualities":
+                if q_key == "q3Patterns":
+                    selected_map: Dict[str, str] = {}
+                    for part in ans_val.split(";"):
+                        if ":" in part:
+                            k_part, v_part = part.split(":", 1)
+                            selected_map[k_part.strip()] = v_part.strip()
+                    lines.append("  Options:")
+                    for row_key, row_label, opts in Q3_BODY_PATTERNS_ROWS:
+                        lines.append(f"    {row_label}:")
+                        chosen = selected_map.get(row_key, "")
+                        for opt in opts:
+                            mark = "[x]" if chosen == opt else "[ ]"
+                            lines.append(f"      {mark} {opt}")
+                elif q_key == "q7FoodQualities":
                     lines.append("  Options:")
                     for category, opts in Q7_FOOD_QUALITIES_CATEGORIES:
                         lines.append(f"    {category}:")
