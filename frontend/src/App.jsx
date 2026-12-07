@@ -10,6 +10,7 @@ import {
 import api from "./api/axios";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
+import ForgotPassword from "./pages/ForgotPassword";
 import HowToUse from "./pages/HowToUse";
 import InnerCoverIndex from "./pages/InnerCoverIndex";
 import DayOneSpread from "./pages/DayOneSpread";
@@ -125,6 +126,14 @@ export default function App() {
           }
         />
         <Route
+          path="/forgot-password"
+          element={
+            <PublicOnlyRoute>
+              <ForgotPassword />
+            </PublicOnlyRoute>
+          }
+        />
+        <Route
           path="/admin"
           element={
             <ProtectedRoute requiredRole="admin">
@@ -193,6 +202,15 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
+
+
+
+
+
+
+
+
 
 // import { useEffect } from "react";
 // import {

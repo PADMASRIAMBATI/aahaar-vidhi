@@ -456,6 +456,12 @@ class LoginSchema(BaseModel):
     password: str
 
 
+class ForgotPasswordSchema(BaseModel):
+    email: EmailStr
+    new_password: str = Field(..., min_length=6)
+    confirm_password: Optional[str] = None
+
+
 class DayResponseSchema(BaseModel):
     day: int = Field(..., ge=1, le=5)
     section: str
@@ -892,6 +898,44 @@ async def login(creds: LoginSchema):
             "email": user["email"],
             "role": "user",
         },
+    }
+
+
+@app.post("/api/auth/forgot-password")
+async def forgot_password(payload: ForgotPasswordSchema):
+    normalized_email = payload.email.lower().strip()
+
+    if normalized_email == ADMIN_USERNAME:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Admin password reset is managed through environment settings.",
+        )
+
+    if payload.confirm_password is not None and payload.new_password != payload.confirm_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Passwords do not match.",
+        )
+
+    user = await db.users.find_one({"email": normalized_email})
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No account found with that email address.",
+        )
+
+    await db.users.update_one(
+        {"email": normalized_email},
+        {
+            "$set": {
+                "password_hash": hash_password(payload.new_password),
+                "updated_at": datetime.now(timezone.utc),
+            }
+        },
+    )
+
+    return {
+        "message": "Password updated successfully. You can now sign in with your new password.",
     }
 
 
