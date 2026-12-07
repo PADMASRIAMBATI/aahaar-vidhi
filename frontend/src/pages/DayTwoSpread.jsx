@@ -61,31 +61,49 @@ const Q4_OPTIONS = [
 ];
 
 const Q5_OPTIONS = [
-  "Appetite and hunger",
-  "Comfort or discomfort",
-  "Lightness or heaviness",
-  "Energy levels",
-  "Mental clarity",
-  "Body temperature",
-  "Bowel movements and regularity",
-  "Mood and emotional state",
-  "Sleep quality",
+  "Changes in hunger",
+  "Feeling comfortable",
+  "Feeling uncomfortable",
+  "Feeling light",
+  "Feeling heavy",
+  "Changes in energy",
+  "Changes in mental clarity",
+  "Feeling warm",
+  "Feeling cool",
+  "Changes in bowel movements",
+  "Changes in mood",
+  "Changes in sleep",
+  "No noticeable changes",
 ];
 
-const Q7_OPTIONS = [
-  "Warm foods",
-  "Cool foods",
-  "Light foods",
-  "Heavy foods",
-  "Soft textures",
-  "Crunchy textures",
-  "Mild flavours",
-  "Strong flavours",
-  "Dry preparations",
-  "Moist preparations",
-  "Simple meals",
-  "Elaborate meals",
+const Q7_CATEGORIES = [
+  {
+    category: "Temperature",
+    options: ["Warm foods", "Cool foods"],
+  },
+  {
+    category: "Quantity & heaviness",
+    options: ["Light foods", "Heavy foods"],
+  },
+  {
+    category: "Texture",
+    options: ["Soft textures", "Crunchy textures"],
+  },
+  {
+    category: "Taste",
+    options: ["Mild flavours", "Strong flavours"],
+  },
+  {
+    category: "Consistency",
+    options: ["Dry preparations", "Moist preparations"],
+  },
+  {
+    category: "Meal style",
+    options: ["Simple meals", "Elaborate meals"],
+  },
 ];
+
+const Q7_ALL_OPTIONS = Q7_CATEGORIES.flatMap((group) => group.options);
 
 const Q11_SCALE = [
   { value: 1, label: "1 – Not confident yet" },
@@ -496,7 +514,7 @@ export default function DayTwoSpread() {
 
       lines.push("\n  -- Section 2 – Understanding my natural tendencies --");
       lines.push(
-        "\n  Q: 3. How would you describe your natural patterns? (Appetite, Digestion, Energy, Sleep, Temperature preference)"
+        "\n  Q: 3. How would you describe your natural body patterns? (Appetite, Digestion, Energy, Sleep, Temperature preference)"
       );
       const gridSummary = Q3_GRID_ROWS.map((row) =>
         answers.q3Patterns?.[row.key] ? `${row.label}: ${answers.q3Patterns[row.key]}` : ""
@@ -537,8 +555,8 @@ export default function DayTwoSpread() {
       lines.push("\n  -- Section 4 – Food preferences and intelligent adaptation --");
       appendMultiChoiceAnswer(
         lines,
-        "7. What food qualities do you naturally prefer? (Select all that apply)",
-        Q7_OPTIONS,
+        "7. What types of food and food characteristics do you naturally prefer? (Select all that apply)",
+        Q7_ALL_OPTIONS,
         answers.q7FoodQualities
       );
       appendTextAnswer(
@@ -1759,7 +1777,7 @@ export default function DayTwoSpread() {
                     style={SERIF_FONT}
                     className="text-base sm:text-[17px] font-medium text-[#232618]"
                   >
-3. How would you describe your natural patterns?
+3. How would you describe your natural body patterns?
                   </p>
                   <div className="space-y-2.5">
                     {Q3_GRID_ROWS.map((row) => (
@@ -1856,19 +1874,54 @@ export default function DayTwoSpread() {
             {/* SECTION 4 */}
             {activeSection === 4 && (
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">
-                  <p
-                    style={SERIF_FONT}
-                    className="text-base sm:text-[17px] font-medium text-[#232618]"
-                  >
-7. What food qualities do you naturally prefer?
-                  </p>
-                  <p className="text-[11px] text-[#333725] mb-2.5">Select all that apply.</p>
-                  {renderCheckboxGroup(
-                    Q7_OPTIONS,
-                    answers.q7FoodQualities,
-                    "q7FoodQualities"
-                  )}
+                <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35 space-y-2.5">
+                  <div>
+                    <p
+                      style={SERIF_FONT}
+                      className="text-base sm:text-[17px] font-medium text-[#232618]"
+                    >
+7. What types of food and food characteristics do you naturally prefer?
+                    </p>
+                    <p className="text-[11px] text-[#333725]">Select all that apply.</p>
+                  </div>
+
+                  <div className="space-y-2">
+                    {Q7_CATEGORIES.map((group) => (
+                      <div
+                        key={group.category}
+                        className="p-2.5 rounded-lg bg-[#EDE3D0]/65 border border-[#333725]/25 space-y-1.5"
+                      >
+                        <p className="text-xs font-semibold text-[#232618]">
+                          {group.category}
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {group.options.map((opt) => {
+                            const checked = answers.q7FoodQualities.includes(opt);
+                            return (
+                              <label
+                                key={opt}
+                                className={`flex items-start gap-2.5 px-3 py-2 rounded-lg border text-xs leading-snug cursor-pointer select-none transition ${
+                                  checked
+                                    ? "bg-[#232618] border-[#232618] text-[#F6EFE2] font-medium"
+                                    : "bg-[#F6EFE2]/90 border-[#333725]/35 text-[#232618] hover:border-[#232618]/65 hover:bg-[#EDE3D0]/80"
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  onChange={() =>
+                                    toggleCheckbox("q7FoodQualities", null, opt)
+                                  }
+                                  className="mt-0.5 accent-[#232618] cursor-pointer shrink-0"
+                                />
+                                <span>{opt}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#F6EFE2]/85 border border-[#333725]/35">

@@ -102,12 +102,12 @@ DAY_QUESTIONS: Dict[int, List[Tuple[int, str, str]]] = {
     2: [
         (1, "q1FoodResponse", "1. Do you notice that the same food can make you feel differently at different times or compared to other people?"),
         (1, "q2EnjoyUncomfortable", "2. What kind of food experiences do you generally enjoy, and what foods tend to leave you feeling uncomfortable or heavy?"),
-        (2, "q3Patterns", "3. How would you describe your natural patterns? (Appetite, Digestion, Energy, Sleep, Temperature preference)"),
+        (2, "q3Patterns", "3. How would you describe your natural body patterns? (Appetite, Digestion, Energy, Sleep, Temperature preference)"),
         (2, "q4EmotionEffects", "4. How do your emotions or stress levels influence your appetite, food choices or digestion?"),
         (2, "q4Other", "4b. Other emotional or stress effects"),
         (3, "q5PostMealSignals", "5. After eating a meal, what changes or signals do you usually notice in your body?"),
         (3, "q6ContextChanges", "6. Do you notice changes in your food preferences or digestion depending on the season, weather, activity level, sleep or travel? Can you share an example?"),
-        (4, "q7FoodQualities", "7. What food qualities do you naturally prefer?"),
+        (4, "q7FoodQualities", "7. What types of food and food characteristics do you naturally prefer?"),
         (4, "q8BalanceAdjustments", "8. What changes in meal timing, quantity, food preparation or food choices help you feel more comfortable and balanced?"),
         (5, "q9PersonalInsight", "9. What is one personal pattern or new insight you discovered about yourself today?"),
         (5, "q10SmallPractice", "10. What is one small change or practice you would like to try based on today's learning?"),
@@ -171,6 +171,15 @@ SIX_TASTES_OPTIONS: List[str] = [
     "Astringent",
 ]
 
+Q7_FOOD_QUALITIES_CATEGORIES: List[Tuple[str, List[str]]] = [
+    ("Temperature", ["Warm foods", "Cool foods"]),
+    ("Quantity & heaviness", ["Light foods", "Heavy foods"]),
+    ("Texture", ["Soft textures", "Crunchy textures"]),
+    ("Taste", ["Mild flavours", "Strong flavours"]),
+    ("Consistency", ["Dry preparations", "Moist preparations"]),
+    ("Meal style", ["Simple meals", "Elaborate meals"]),
+]
+
 QUESTION_OPTIONS: Dict[str, List[str]] = {
     # Day 1
     "q4Factors": [
@@ -229,23 +238,24 @@ QUESTION_OPTIONS: Dict[str, List[str]] = {
         "Other",
     ],
     "q5PostMealSignals": [
-        "Appetite and hunger",
-        "Comfort or discomfort",
-        "Lightness or heaviness",
-        "Energy levels",
-        "Mental clarity",
-        "Body temperature",
-        "Bowel movements and regularity",
-        "Mood and emotional state",
-        "Sleep quality",
+        "Changes in hunger",
+        "Feeling comfortable",
+        "Feeling uncomfortable",
+        "Feeling light",
+        "Feeling heavy",
+        "Changes in energy",
+        "Changes in mental clarity",
+        "Feeling warm",
+        "Feeling cool",
+        "Changes in bowel movements",
+        "Changes in mood",
+        "Changes in sleep",
+        "No noticeable changes",
     ],
     "q7FoodQualities": [
-        "Warm or cool foods",
-        "Light or heavy foods",
-        "Soft or crunchy textures",
-        "Mild or strong flavours",
-        "Dry or moist preparations",
-        "Simple or elaborate meals",
+        opt
+        for _, opts in Q7_FOOD_QUALITIES_CATEGORIES
+        for opt in opts
     ],
     "q11Confidence": [
         "1 – Not confident yet",
@@ -328,7 +338,6 @@ QUESTION_OPTIONS: Dict[str, List[str]] = {
     ],
     "q4EatingPattern": [
         "I eat at regular timings.",
-        "My meal timings vary depending on my schedule.",
         "I sometimes skip meals.",
         "I tend to eat late.",
         "I often eat in a hurry or while distracted.",
@@ -561,21 +570,29 @@ def _build_txt_export(header_title: str, user_records: List[Dict[str, Any]]) -> 
 
                 lines.append(f"\n  Q: {item['question']}")
 
-                options = QUESTION_OPTIONS.get(q_key)
-                if options:
-                    selected_set = {opt.strip() for opt in ans_val.split(",") if opt.strip()}
+                selected_set = {opt.strip() for opt in ans_val.split(",") if opt.strip()}
+                if q_key == "q7FoodQualities":
                     lines.append("  Options:")
-                    for opt in options:
-                        is_checked = (
-                            opt in selected_set
-                            or (
-                                q_key in {"q11Confidence", "q12Confidence"}
-                                and ans_val
-                                and opt.startswith(f"{ans_val} ")
+                    for category, opts in Q7_FOOD_QUALITIES_CATEGORIES:
+                        lines.append(f"    {category}:")
+                        for opt in opts:
+                            mark = "[x]" if opt in selected_set else "[ ]"
+                            lines.append(f"      {mark} {opt}")
+                else:
+                    options = QUESTION_OPTIONS.get(q_key)
+                    if options:
+                        lines.append("  Options:")
+                        for opt in options:
+                            is_checked = (
+                                opt in selected_set
+                                or (
+                                    q_key in {"q11Confidence", "q12Confidence"}
+                                    and ans_val
+                                    and opt.startswith(f"{ans_val} ")
+                                )
                             )
-                        )
-                        mark = "[x]" if is_checked else "[ ]"
-                        lines.append(f"    {mark} {opt}")
+                            mark = "[x]" if is_checked else "[ ]"
+                            lines.append(f"    {mark} {opt}")
 
                 if ans_val:
                     lines.append(f"  A: {ans_val}")

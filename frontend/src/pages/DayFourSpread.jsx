@@ -32,7 +32,6 @@ const Q2_INCLUDED_ELEMENTS = [
 
 const Q4_EATING_PATTERN = [
   "I eat at regular timings.",
-  "My meal timings vary depending on my schedule.",
   "I sometimes skip meals.",
   "I tend to eat late.",
   "I often eat in a hurry or while distracted.",
