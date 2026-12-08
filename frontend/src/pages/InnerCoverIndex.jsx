@@ -466,7 +466,7 @@ export default function InnerCoverIndex() {
     >
       <div className="relative w-full max-w-6xl rounded-md shadow-2xl border border-[#4E4535]/70 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
         {/* LEFT PANEL: Dark Olive Botanical Canvas with Journey Index */}
-        <div className="relative flex flex-col justify-between px-6 py-9 sm:px-11 sm:py-11 bg-[radial-gradient(ellipse_at_60%_24%,#333725_0%,#232618_54%,#161810_100%)] text-[#E8DEC8] overflow-hidden">
+        <div className="relative flex flex-col justify-between px-4 py-8 sm:px-11 sm:py-11 bg-[radial-gradient(ellipse_at_60%_24%,#333725_0%,#232618_54%,#161810_100%)] text-[#E8DEC8] overflow-hidden">
           <div className="pointer-events-none select-none absolute inset-0 bg-[radial-gradient(circle_at_22%_82%,rgba(195,154,98,0.08),transparent_48%),radial-gradient(circle_at_80%_78%,rgba(93,140,72,0.09),transparent_45%)] z-0" />
 
           <svg
@@ -537,7 +537,7 @@ export default function InnerCoverIndex() {
                 return (
                   <div
                     key={item.day}
-                    className={`w-full px-4 py-3 rounded-lg border transition flex items-center justify-between gap-2 group ${
+                    className={`w-full px-3.5 py-3 sm:px-4 rounded-lg border transition flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 group ${
                       unlocked
                         ? "bg-[#2A2E1E]/75 hover:bg-[#353B26]/90 border-[#9C8254]/35 hover:border-[#C39A62]"
                         : "bg-[#222518]/65 border-[#9C8254]/20 opacity-75"
@@ -546,10 +546,10 @@ export default function InnerCoverIndex() {
                     <button
                       type="button"
                       onClick={() => handleDayClick(item)}
-                      className="flex-1 text-left flex items-center gap-3.5 cursor-pointer min-w-0"
+                      className="flex-1 text-left flex items-start sm:items-center gap-3 cursor-pointer min-w-0"
                     >
                       <span
-                        className={`px-2.5 py-1.5 rounded-md text-xs font-serif font-semibold tracking-wider shrink-0 transition ${
+                        className={`px-2.5 py-1.5 rounded-md text-xs font-serif font-semibold tracking-wider whitespace-nowrap shrink-0 transition ${
                           unlocked
                             ? "bg-[#3F5635] group-hover:bg-[#B87A4B] text-[#FAF6EE]"
                             : "bg-[#333725] text-[#C7BC9E]"
@@ -558,10 +558,10 @@ export default function InnerCoverIndex() {
                         {item.badge}
                       </span>
                       <div className="min-w-0">
-                        <h2 className="font-serif text-sm sm:text-base text-[#EFE6D2] font-medium">
+                        <h2 className="font-serif text-sm sm:text-base text-[#EFE6D2] font-medium leading-snug">
                           {item.title}
                         </h2>
-                        <p className="text-[11px] sm:text-xs text-[#C7BC9E]">
+                        <p className="text-[11px] sm:text-xs text-[#C7BC9E] mt-0.5">
                           {unlocked
                             ? item.subtitle
                             : `${item.subtitle} • Starts ${item.unlockLabel}`}
@@ -569,13 +569,13 @@ export default function InnerCoverIndex() {
                       </div>
                     </button>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center justify-end gap-1.5 shrink-0 pl-0 sm:pl-1">
                       <button
                         type="button"
                         onClick={() => handleDayClick(item)}
                         disabled={!unlocked}
                         aria-label={`Open ${item.badge} sections`}
-                        className={`px-2.5 py-1.5 rounded-md border text-[11px] font-semibold transition ${
+                        className={`px-2.5 py-1.5 rounded-md border text-[11px] font-semibold whitespace-nowrap transition ${
                           unlocked
                             ? "bg-[#3F5635] hover:bg-[#B87A4B] text-[#FAF6EE] border-[#9C8254]/60 cursor-pointer"
                             : "bg-[#2A2E1E]/70 text-[#9E947A] border-[#9C8254]/25 cursor-not-allowed"
@@ -590,14 +590,14 @@ export default function InnerCoverIndex() {
                           onClick={(e) => handleDownloadDaySheet(e, item)}
                           disabled={!unlocked || downloadingDay === item.day}
                           aria-label={`Download ${item.badge} questions for printing`}
-                          className={`px-2.5 py-1.5 rounded-md border text-[11px] font-semibold flex items-center gap-1 transition ${
+                          className={`px-2.5 py-1.5 rounded-md border text-[11px] font-semibold whitespace-nowrap flex items-center gap-1 transition ${
                             unlocked
                               ? "bg-[#F6EFE2]/95 hover:bg-[#DFD1B7] text-[#232618] border-[#9C8254]/60 cursor-pointer disabled:opacity-60"
                               : "bg-[#2A2E1E]/70 text-[#9E947A] border-[#9C8254]/25 cursor-not-allowed"
                           }`}
                         >
                           <svg
-                            className="w-3.5 h-3.5"
+                            className="w-3.5 h-3.5 shrink-0"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
