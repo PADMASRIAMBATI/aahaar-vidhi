@@ -333,7 +333,6 @@
 
 
 
-
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
@@ -547,7 +546,7 @@ export default function InnerCoverIndex() {
                     <button
                       type="button"
                       onClick={() => handleDayClick(item)}
-                      className="flex-1 text-left flex items-center gap-3.5 cursor-pointer"
+                      className="flex-1 text-left flex items-center gap-3.5 cursor-pointer min-w-0"
                     >
                       <span
                         className={`px-2.5 py-1.5 rounded-md text-xs font-serif font-semibold tracking-wider shrink-0 transition ${
@@ -558,7 +557,7 @@ export default function InnerCoverIndex() {
                       >
                         {item.badge}
                       </span>
-                      <div>
+                      <div className="min-w-0">
                         <h2 className="font-serif text-sm sm:text-base text-[#EFE6D2] font-medium">
                           {item.title}
                         </h2>
@@ -570,7 +569,21 @@ export default function InnerCoverIndex() {
                       </div>
                     </button>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleDayClick(item)}
+                        disabled={!unlocked}
+                        aria-label={`Open ${item.badge} sections`}
+                        className={`px-2.5 py-1.5 rounded-md border text-[11px] font-semibold transition ${
+                          unlocked
+                            ? "bg-[#3F5635] hover:bg-[#B87A4B] text-[#FAF6EE] border-[#9C8254]/60 cursor-pointer"
+                            : "bg-[#2A2E1E]/70 text-[#9E947A] border-[#9C8254]/25 cursor-not-allowed"
+                        }`}
+                      >
+                        {unlocked ? "Open →" : "🔒"}
+                      </button>
+
                       <div className="relative group/dl">
                         <button
                           type="button"
@@ -607,18 +620,6 @@ export default function InnerCoverIndex() {
                             : `Opens on ${item.unlockLabel}.`}
                         </div>
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={() => handleDayClick(item)}
-                        className={`text-sm font-medium transition cursor-pointer ${
-                          unlocked
-                            ? "text-[#C39A62] group-hover:translate-x-1"
-                            : "text-[#8B8168]"
-                        }`}
-                      >
-                        {unlocked ? "→" : "🔒"}
-                      </button>
                     </div>
                   </div>
                 );
